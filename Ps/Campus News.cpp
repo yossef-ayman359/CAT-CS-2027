@@ -1,39 +1,58 @@
 #include "bits\stdc++.h"
-#include <algorithm>
+// #include <algorithm>
 
 #define endl '\n'
-
 using namespace std;
 
+vector<pair<int, int>> v;
+
+int find(int idx);
+void U(int f, int s);
+
 int main() {
-    int n, m;
-    cin >> n >> m;
+    int n, m;   cin >> n >> m;
+    v.resize(n + 1);
+    for (int i = 1; i <= n; ++i) {
+        v[i] = {i, 1};
+    }
 
-    map<int, set<int>> mp;
-    vector<int> end(n, 1);
+    while (m--) {
+        int x, y, root;  cin >> x;
+        bool isRoot = true;
 
-    for (int i = 0; i < m; ++i) {
-        int x;  cin >> x;
-        int arr[x];
-        for (int j = 0; j < x; ++j) {
-            cin >> arr[j];
-        }
-
-        for (int z = 0; z < x; ++z) {
-            for (int j = 0; j < x; ++j) {
-                mp[arr[z]].insert(arr[j]);
+        while (x--) {
+            cin >> y;
+            if (isRoot) {
+                root = y;
+                isRoot = false;
+                continue;
             }
+            U(root, y);
         }
     }
 
-    for (auto& [std, conected] : mp) {
-        int total = -1;
-        for (auto i : conected) total = max(max(total, end[std]), (int) mp[i].size());
-        end[std] = total;
+    for (int i = 1; i <= n; ++i) {
+        int target = find(i);
+        cout << v[target].second << ' ';
     }
-
-    for (int i = 1; i <= n; ++i)
-        cout << end[i] << ' ';
-
     return 0;
+}
+
+int find(int idx) {
+    while (v[idx].first != idx)
+        idx = v[idx].first;
+    return idx;
+}
+
+void U(int f, int s) {
+    int rootF       = find(f);
+    int rootS       = find(s);
+
+    if (rootF == rootS) return;
+
+    if (v[rootF].second < v[rootS].second)
+        swap(rootF, rootS);
+
+    v[rootS].first      = rootF;
+    v[rootF].second    += v[rootS].second;
 }
