@@ -1,0 +1,15 @@
+S01 | Ahmed   | level=5 | courses=CS101
+S02 | Mona    | level=2 | courses=CS101
+S03 | Omar    | level=3 | courses=MATH201
+S04 | Salma   | level=1 | courses=MATH201
+S05 | Youssef | level=4 | courses=ALG204
+S06 | Khaled  | level=2 | courses=SWE301
+S07 | Laila   | level=4 | courses=SWE301
+S08 | Farah   | level=3 | courses=SWE301
+S09 | Walid   | level=2 | courses=PHYS101
+S10 | Nada    | level=4 | courses=SWE301
+S11 | Nour    | level=3 | courses=CS101,MATH201,SWE301
+S12 | Karim   | level=4 | courses=CS101,MATH201,SWE301
+S13 | Hany    | level=3 | courses=ALG204,PHYS101
+S14 | Ali     | level=2 | courses=CS101,MATH201,SWE301
+S15 | Dina    | level=3 | courses=CS101,SWE301
